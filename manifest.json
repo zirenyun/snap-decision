@@ -1,0 +1,19 @@
+{
+  "name": "SnapDecision",
+  "short_name": "SnapDecision",
+  "description": "Jawab soal pilihan ganda dari kamera HP menggunakan Gemini Decision 1",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b0f19",
+  "theme_color": "#0b0f19",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "192x192 512x512 any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
