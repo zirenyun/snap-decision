@@ -1,4 +1,4 @@
-const CACHE_NAME = "snapdecision-v1";
+const CACHE_NAME = "snapdecision-v2";
 const ASSETS = [
   "./",
   "./index.html",

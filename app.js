@@ -3,7 +3,7 @@
 
   const STORAGE_KEY = "gemini_api_key";
   const ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/decisions";
-  const MODEL = "models/gemini-decision-1";
+  const MODEL = "gemini-decision-1";
   const MAX_WIDTH = 1280;
   const JPEG_QUALITY = 0.78;
   const MAX_HISTORY = 5;
@@ -274,8 +274,15 @@
     const payload = {
       model: MODEL,
       input: [
-        "Baca gambar soal pilihan ganda ini dan tentukan jawaban yang paling benar.",
-        { inlineData: { mimeType: "image/jpeg", data: base64StringTanpaPrefix } }
+        {
+          type: "text",
+          text: "Baca gambar soal pilihan ganda ini dan tentukan jawaban yang paling benar."
+        },
+        {
+          type: "image",
+          data: base64StringTanpaPrefix,
+          mime_type: "image/jpeg"
+        }
       ],
       questions: {
         jawaban: {
@@ -304,6 +311,11 @@
     const probabilities = data?.answers?.jawaban?.probabilities || null;
 
     if (!choice) {
+      if (data?.prompt_feedback?.block_reason) {
+        throw new Error(
+          `Permintaan diblokir oleh filter konten (${data.prompt_feedback.block_reason}).\n${JSON.stringify(data, null, 2)}`
+        );
+      }
       throw new Error(`Respons tidak memuat answers.jawaban.choice:\n${JSON.stringify(data, null, 2)}`);
     }
 
@@ -504,7 +516,7 @@
     try {
       const pingPayload = {
         model: MODEL,
-        input: ["Tes koneksi singkat: apakah 1 + 1 = 2?"],
+        input: "Tes koneksi singkat: apakah 1 + 1 = 2?",
         questions: {
           koneksi: {
             type: "noul",
